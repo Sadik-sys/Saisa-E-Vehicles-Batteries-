@@ -1405,6 +1405,8 @@ h2 em {
   }
 }
 
+
+
 /* ==================================
    REDUCED MOTION ACCESSIBILITY
 ================================== */
@@ -1414,20 +1416,13 @@ h2 em {
     scroll-behavior: auto;
   }
 
-  .hero-animated-title .hero-line-one,
-  .hero-animated-title .hero-line-two,
-  .owner-photo {
-    animation: none !important;
-    opacity: 1;
-    transform: none;
-  }
-
   *,
   *::before,
   *::after {
     transition-duration: 0.01ms !important;
   }
 }
+
 
 /* ==================================
    SAISA MOBILE IMPROVEMENTS
