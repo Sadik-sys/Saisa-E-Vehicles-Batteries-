@@ -1,0 +1,493 @@
+
+"use client";
+
+import { useState } from "react";
+
+const phone = "8919436469";
+const whatsapp = "919652583254";
+
+const whatsappMessage = encodeURIComponent(
+  "Hello SAISA, I would like to enquire about your battery solutions."
+);
+
+const products = [
+  {
+    number: "01",
+    title: "Electric Scooter Batteries",
+    teTitle: "ఎలక్ట్రిక్ స్కూటర్ బ్యాటరీలు",
+    description:
+      "Lithium-ion battery solutions for electric scooters, based on your vehicle and usage requirements.",
+    teDescription:
+      "మీ స్కూటర్ మరియు వినియోగ అవసరాలకు అనుగుణంగా లిథియం-అయాన్ బ్యాటరీ పరిష్కారాలు.",
+  },
+  {
+    number: "02",
+    title: "Electric Bike Batteries",
+    teTitle: "ఎలక్ట్రిక్ బైక్ బ్యాటరీలు",
+    description:
+      "Custom battery packs designed around the needs of electric bikes.",
+    teDescription:
+      "ఎలక్ట్రిక్ బైక్ అవసరాలకు అనుగుణంగా ప్రత్యేకంగా రూపొందించిన బ్యాటరీలు.",
+  },
+  {
+    number: "03",
+    title: "Electric Auto Batteries",
+    teTitle: "ఎలక్ట్రిక్ ఆటో బ్యాటరీలు",
+    description:
+      "Battery solutions for electric autos, with requirements discussed before manufacturing.",
+    teDescription:
+      "తయారీకి ముందు మీ అవసరాలను తెలుసుకుని ఎలక్ట్రిక్ ఆటోల కోసం బ్యాటరీ పరిష్కారాలు.",
+  },
+  {
+    number: "04",
+    title: "Custom Lithium-Ion Packs",
+    teTitle: "కస్టమ్ లిథియం-అయాన్ బ్యాటరీలు",
+    description:
+      "Made-to-requirement battery packs for your specific application.",
+    teDescription:
+      "మీ ప్రత్యేక అవసరాలకు అనుగుణంగా తయారు చేసే బ్యాటరీ ప్యాక్‌లు.",
+  },
+  {
+    number: "05",
+    title: "Other EV Battery Solutions",
+    teTitle: "ఇతర EV బ్యాటరీ పరిష్కారాలు",
+    description:
+      "Talk to our team about your electric vehicle battery requirements.",
+    teDescription:
+      "మీ ఎలక్ట్రిక్ వాహన బ్యాటరీ అవసరాల గురించి మా బృందంతో మాట్లాడండి.",
+  },
+];
+
+const services = [
+  ["Lithium-ion battery manufacturing", "లిథియం-అయాన్ బ్యాటరీల తయారీ"],
+  ["Custom battery design", "ప్రత్యేక బ్యాటరీ డిజైన్"],
+  ["Bulk orders and supply", "బల్క్ ఆర్డర్లు మరియు సరఫరా"],
+  ["Battery repair and servicing", "బ్యాటరీ మరమ్మతులు మరియు సర్వీసింగ్"],
+  ["Warranty support", "వారంటీ సహాయం"],
+];
+
+export default function Home() {
+  const [language, setLanguage] = useState<"en" | "te">("en");
+  const te = language === "te";
+
+  return (
+    <main>
+      {/* HEADER */}
+      <header className="site-header">
+        <a className="brand" href="#home" aria-label="SAISA home">
+          <span className="brand-mark">S</span>
+          <span>
+            <strong>SAISA</strong>
+            <small>Electrical Vehicles &amp; Batteries</small>
+          </span>
+        </a>
+
+        <nav aria-label="Main navigation">
+          <a href="#about">{te ? "మా గురించి" : "About"}</a>
+          <a href="#products">{te ? "ఉత్పత్తులు" : "Products"}</a>
+          <a href="#services">{te ? "సేవలు" : "Services"}</a>
+          <a href="#quality">{te ? "నాణ్యత" : "Quality"}</a>
+          <a href="#contact">{te ? "సంప్రదించండి" : "Contact"}</a>
+        </nav>
+
+        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+          <div
+            style={{
+              display: "flex",
+              border: "1px solid #a3e63570",
+              borderRadius: "4px",
+              overflow: "hidden",
+            }}
+          >
+            <button
+              type="button"
+              onClick={() => setLanguage("en")}
+              style={{
+                padding: "10px 12px",
+                border: "none",
+                cursor: "pointer",
+                background: !te ? "#a3e635" : "transparent",
+                color: !te ? "#090d18" : "#ffffff",
+                fontWeight: 700,
+              }}
+            >
+              EN
+            </button>
+            <button
+              type="button"
+              onClick={() => setLanguage("te")}
+              style={{
+                padding: "10px 12px",
+                border: "none",
+                cursor: "pointer",
+                background: te ? "#a3e635" : "transparent",
+                color: te ? "#090d18" : "#ffffff",
+                fontWeight: 700,
+              }}
+            >
+              తెలుగు
+            </button>
+          </div>
+
+          <a
+            className="header-cta"
+            href={`https://wa.me/${whatsapp}?text=${whatsappMessage}`}
+            target="_blank"
+            rel="noreferrer"
+          >
+            {te ? "ధర తెలుసుకోండి" : "Get a Quote"} <span>↗</span>
+          </a>
+        </div>
+      </header>
+
+      {/* HERO SECTION */}
+      <section className="hero" id="home">
+        <div className="hero-glow" />
+
+        <div className="hero-content">
+          <p className="eyebrow">
+            <span />
+            {te ? "మీ ఎలక్ట్రిక్ ప్రయాణానికి శక్తి" : "POWERING YOUR ELECTRIC JOURNEY"}
+          </p>
+
+          <h1 className="hero-animated-title">
+            <span className="hero-line-one">Pure Lithium-</span>
+            <span className="hero-line-two">Pure Power.</span>
+          </h1>
+
+          <p className="hero-copy">
+            {te
+              ? "ఎలక్ట్రిక్ వాహనాల కోసం నమ్మకమైన లిథియం-అయాన్ బ్యాటరీ పరిష్కారాలు. జాగ్రత్తగా తయారు చేసి, డెలివరీకి ముందు పరీక్షిస్తాము."
+              : "Reliable, requirement-based lithium-ion battery solutions for electric vehicles. Built with care. Tested before delivery."}
+          </p>
+
+          <div className="hero-actions">
+            <a className="button button-primary" href="#products">
+              {te ? "ఉత్పత్తులను చూడండి" : "Explore Products"} <span>→</span>
+            </a>
+
+            <a className="button button-outline" href={`tel:${phone}`}>
+              {te ? "SAISA కు కాల్ చేయండి" : "Call SAISA"}
+            </a>
+          </div>
+
+          <div className="hero-note">
+            <span className="pulse-dot" />
+            {te
+              ? "కస్టమ్ బ్యాటరీ పరిష్కారాలు · మాచర్ల, ఆంధ్రప్రదేశ్"
+              : "Custom battery solutions · Macharla, Andhra Pradesh"}
+          </div>
+        </div>
+
+        <div className="hero-art" aria-label="Decorative battery illustration">
+          <div className="orbit orbit-one" />
+          <div className="orbit orbit-two" />
+
+          <div className="battery">
+            <div className="battery-cap" />
+            <div className="battery-inner">
+              <div className="battery-symbol">ϟ</div>
+              <span>SAISA</span>
+              <small>LITHIUM POWER</small>
+              <div className="battery-level">
+                <i /><i /><i /><i />
+              </div>
+            </div>
+          </div>
+
+          <div className="floating-tag tag-top">
+            {te ? "మీ అవసరాలకు అనుగుణంగా" : "ENGINEERED FOR YOUR NEEDS"}
+          </div>
+
+          <div className="floating-tag tag-bottom">
+            <span>✓</span>{" "}
+            {te ? "డెలివరీకి ముందు పరీక్షించబడుతుంది" : "TESTED BEFORE DELIVERY"}
+          </div>
+        </div>
+
+        <div className="hero-bottom">
+          <span>01 / 05</span>
+          <span>SAISA BATTERY SOLUTIONS</span>
+          <span>{te ? "మరింత చూడండి ↓" : "SCROLL TO EXPLORE ↓"}</span>
+        </div>
+      </section>
+
+      {/* TRUST STRIP */}
+      <section className="trust-strip">
+        <div>
+          <strong>{te ? "ప్రత్యేక తయారీ" : "Custom Built"}</strong>
+          <span>{te ? "మీ అవసరాలకు అనుగుణంగా" : "Made to your requirements"}</span>
+        </div>
+        <div>
+          <strong>{te ? "నాణ్యత పరీక్ష" : "Quality Checked"}</strong>
+          <span>{te ? "ప్రతి బ్యాటరీ డెలివరీకి ముందు పరీక్షించబడుతుంది" : "Every pack tested before delivery"}</span>
+        </div>
+        <div>
+          <strong>{te ? "కస్టమర్ సపోర్ట్" : "Customer Support"}</strong>
+          <span>{te ? "మా బృందంతో నేరుగా మాట్లాడండి" : "Talk to our team directly"}</span>
+        </div>
+      </section>
+
+      {/* ABOUT SECTION */}
+      <section className="section about-section" id="about">
+        <div className="section-label">
+          01 — {te ? "SAISA గురించి" : "ABOUT SAISA ELECTRICAL"}
+        </div>
+
+        <div className="about-grid">
+          <div>
+            <h2>
+              {te ? "ప్రయాణానికి శక్తి." : "Powering movement."}
+              <br />
+              <em>{te ? "నమ్మకాన్ని నిర్మిస్తూ." : "Building trust."}</em>
+            </h2>
+          </div>
+
+          <div className="about-copy">
+            <p className="about-main-text">
+              <strong>SAISA Electrical Vehicles &amp; Batteries</strong>{" "}
+              {te
+                ? "ఎలక్ట్రిక్ వాహనాలు మరియు కస్టమర్ల ప్రత్యేక అవసరాల కోసం లిథియం-అయాన్ బ్యాటరీలను తయారు చేస్తుంది."
+                : "manufactures lithium-ion battery solutions for electric vehicles and other customer-specific applications."}
+            </p>
+
+            <p className="about-description">
+              {te
+                ? "అన్వర్ బాషా నాయకత్వంలో SAISA నమ్మకమైన ఉత్పత్తులు, ఆచరణాత్మక పరిష్కారాలు మరియు కస్టమర్ సేవపై దృష్టి పెడుతుంది. రెండు సంవత్సరాల వ్యాపార అనుభవంతో నాణ్యమైన బ్యాటరీ పరిష్కారాలను అందించడానికి కృషి చేస్తున్నాము."
+                : "Led by Anwer Basha, SAISA focuses on reliable products, practical solutions and attentive customer support. With two years of business experience, we work to make quality battery solutions accessible."}
+            </p>
+
+            <div className="owner-line">
+              <img
+                src="/anwer-basha.webp"
+                alt="Anwer Basha, Founder and Owner of SAISA"
+                className="owner-photo"
+                width={150}
+                height={150}
+              />
+              <div className="owner-info">
+                <strong>Anwer Basha</strong>
+                <small>{te ? "వ్యవస్థాపకుడు & యజమాని, SAISA" : "Founder & Owner, SAISA"}</small>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* PRODUCTS SECTION */}
+      <section className="section products-section" id="products">
+        <div className="section-label">
+          02 — {te ? "మా ఉత్పత్తులు" : "OUR PRODUCTS"}
+        </div>
+
+        <div className="section-heading">
+          <div>
+            <h2>
+              {te ? "ప్రతి ప్రయాణానికి" : "Battery solutions"}
+              <br />
+              <em>{te ? "బ్యాటరీ పరిష్కారాలు." : "for every journey."}</em>
+            </h2>
+          </div>
+          <p>
+            {te
+              ? "మీకు అవసరమైన బ్యాటరీ రకాన్ని ఎంచుకోండి. తగిన స్పెసిఫికేషన్లు మరియు ధర గురించి మాతో మాట్లాడండి."
+              : "Choose a category and tell us what you need. We will discuss the suitable specifications and quotation with you."}
+          </p>
+        </div>
+
+        <div className="product-grid">
+          {products.map((product) => (
+            <article className="product-card" key={product.number}>
+              <div className="product-top">
+                <span>{product.number}</span>
+                <span className="product-icon">ϟ</span>
+              </div>
+
+              <h3>{te ? product.teTitle : product.title}</h3>
+              <p>{te ? product.teDescription : product.description}</p>
+
+              <a
+                href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(
+                  `Hello SAISA, I am interested in ${product.title}. Please contact me.`
+                )}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {te ? "ధర కోసం సంప్రదించండి" : "Request a Quote"} <span>↗</span>
+              </a>
+            </article>
+          ))}
+        </div>
+
+        <p className="note">
+          {te
+            ? "ఉత్పత్తి స్పెసిఫికేషన్లు, లభ్యత మరియు ధరలు వ్యక్తిగతంగా నిర్ధారించబడతాయి. వివరాల కోసం SAISA ను సంప్రదించండి."
+            : "Product specifications, availability and pricing are confirmed individually. Contact SAISA for details."}
+        </p>
+      </section>
+
+      {/* SERVICES SECTION */}
+      <section className="section services-section" id="services">
+        <div className="section-label">
+          03 — {te ? "మా సేవలు" : "WHAT WE DO"}
+        </div>
+
+        <div className="services-layout">
+          <div>
+            <h2>
+              {te ? "ఆలోచన నుంచి" : "From idea"}
+              <br />
+              <em>{te ? "శక్తి వరకు." : "to energy."}</em>
+            </h2>
+            <p className="muted">
+              {te
+                ? "మీ వాహనం మరియు అవసరాలకు అనుగుణంగా బ్యాటరీ సేవలు."
+                : "Battery support shaped around your vehicle, application and requirements."}
+            </p>
+          </div>
+
+          <div className="service-list">
+            {services.map((service, index) => (
+              <div className="service-item" key={service[0]}>
+                <span>0{index + 1}</span>
+                <strong>{te ? service[1] : service[0]}</strong>
+                <span className="service-arrow">↗</span>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* QUALITY AND SAFETY */}
+      <section className="quality-section" id="quality">
+        <div className="quality-content">
+          <div className="section-label">
+            04 — {te ? "నాణ్యత & భద్రత" : "QUALITY & SAFETY"}
+          </div>
+
+          <h2>
+            {te ? "మీకు నమ్మకాన్ని ఇచ్చే" : "Power you can"}
+            <br />
+            <em>{te ? "శక్తి." : "feel confident in."}</em>
+          </h2>
+
+          <p>
+            {te
+              ? "తనిఖీ, పరీక్ష మరియు డెలివరీ సమయంలో మేము జాగ్రత్తలు తీసుకుంటాము. భద్రతా ఫీచర్లు బ్యాటరీ డిజైన్ మరియు కస్టమర్ అవసరాలపై ఆధారపడి ఉంటాయి."
+              : "We take care during inspection, testing and delivery. Safety features depend on the battery design and customer requirements."}
+          </p>
+
+          <div className="quality-points">
+            <span>✓ {te ? "నాణ్యత తనిఖీ" : "Quality inspection"}</span>
+            <span>✓ {te ? "డెలివరీకి ముందు బ్యాటరీ పరీక్ష" : "Battery testing before delivery"}</span>
+            <span>✓ {te ? "అవసరాన్ని బట్టి BMS మరియు రక్షణ ఫీచర్లు" : "BMS and protection features, as applicable"}</span>
+            <span>✓ {te ? "కస్టమర్లకు భద్రతా సూచనలు" : "Customer safety instructions"}</span>
+          </div>
+        </div>
+
+        <div className="quality-visual">
+          <div className="quality-ring">
+            <span>SAISA</span>
+            <strong>POWER<br />CHECK</strong>
+            <small>{te ? "నాణ్యతే ముఖ్యం" : "QUALITY FIRST"}</small>
+          </div>
+        </div>
+      </section>
+
+      {/* CONTACT SECTION */}
+      <section className="section contact-section" id="contact">
+        <div className="section-label">
+          05 — {te ? "మమ్మల్ని సంప్రదించండి" : "GET IN TOUCH"}
+        </div>
+
+        <div className="contact-grid">
+          <div className="contact-intro">
+            <h2>
+              {te ? "సరైన" : "Let’s find the"}
+              <br />
+              <em>{te ? "శక్తిని ఎంచుకుందాం." : "right power."}</em>
+            </h2>
+
+            <p>
+              {te
+                ? "మీ వాహనం లేదా బ్యాటరీ అవసరాల గురించి మాకు తెలియజేయండి. మా బృందం మీకు సహాయం చేస్తుంది."
+                : "Tell us about your vehicle or battery requirement. Our team will help you with the next step."}
+            </p>
+
+            <div className="contact-actions">
+              <a
+                className="button button-primary"
+                href={`https://wa.me/${whatsapp}?text=${whatsappMessage}`}
+                target="_blank"
+                rel="noreferrer"
+              >
+                {te ? "వాట్సాప్‌లో మాట్లాడండి" : "Chat on WhatsApp"} ↗
+              </a>
+
+              <a className="button button-outline" href={`tel:${phone}`}>
+                {te ? "కాల్ చేయండి" : "Call"} {phone}
+              </a>
+            </div>
+          </div>
+
+          <div className="contact-details">
+            <div className="contact-item">
+              <small>{te ? "మా షాప్ చిరునామా" : "VISIT OUR SHOP"}</small>
+              <p>
+                Old City Main Road, Near Peerla Chavidi,
+                <br />
+                Macharla, Palnadu District,
+                <br />
+                Andhra Pradesh, India
+              </p>
+            </div>
+
+            <div className="contact-item">
+              <small>{te ? "పని వేళలు" : "BUSINESS HOURS"}</small>
+              <p>
+                {te ? "సోమవారం – శనివారం: ఉదయం 9 – రాత్రి 9" : "Monday – Saturday: 9:00 AM – 9:00 PM"}
+                <br />
+                {te ? "ఆదివారం: ఉదయం 9 – మధ్యాహ్నం 12" : "Sunday: 9:00 AM – 12:00 PM"}
+              </p>
+            </div>
+
+            <div className="contact-item">
+              <small>{te ? "భాషలు" : "LANGUAGES"}</small>
+              <p>English · తెలుగు</p>
+            </div>
+
+            <div className="contact-item">
+              <small>WHATSAPP</small>
+              <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer">
+                +91 96525 83254 ↗
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FOOTER */}
+      <footer className="site-footer">
+        <div className="footer-brand">
+          <strong>SAISA</strong>
+          <p>Electrical Vehicles &amp; Batteries</p>
+          <p>Pure Lithium-Pure Power.</p>
+        </div>
+
+        <div className="footer-contact">
+          <p>Macharla, Palnadu District, Andhra Pradesh, India</p>
+          <p><a href={`tel:${phone}`}>Call: {phone}</a></p>
+          <p>
+            <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer">
+              WhatsApp: +91 96525 83254
+            </a>
+          </p>
+        </div>
+
+        <div className="footer-copyright">
+          © {new Date().getFullYear()} SAISA. All rights reserved.
+        </div>
+      </footer>
+    </main>
+  );
+}
