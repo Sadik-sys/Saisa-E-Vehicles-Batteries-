@@ -1,7 +1,8 @@
 
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import { supabase } from "@/lib/supabase";
 
 const phone = "8919436469";
 const whatsapp = "919652583254";
@@ -66,9 +67,43 @@ const services = [
   ["Warranty support", "వారంటీ సహాయం"],
 ];
 
+type DatabaseProduct = {
+  id: string;
+  name: string;
+  category: string;
+  description: string | null;
+  price: number | string | null;
+  image_url: string | null;
+  is_available: boolean;
+  created_at: string;
+};
+
 export default function Home() {
   const [language, setLanguage] = useState<"en" | "te">("en");
+  const [dbProducts, setDbProducts] = useState<DatabaseProduct[]>([]);
+  const [productsLoading, setProductsLoading] = useState(true);
+
   const te = language === "te";
+
+  useEffect(() => {
+    async function loadProducts() {
+      const { data, error } = await supabase
+        .from("products")
+        .select("*")
+        .eq("is_available", true)
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        console.error("Error loading products:", error.message);
+      } else {
+        setDbProducts((data || []) as DatabaseProduct[]);
+      }
+
+      setProductsLoading(false);
+    }
+
+    loadProducts();
+  }, []);
 
   return (
     <main>
@@ -295,6 +330,7 @@ export default function Home() {
           </p>
         </div>
 
+        {/* EXISTING BATTERY CATEGORIES */}
         <div className="product-grid">
           {products.map((product) => (
             <article className="product-card" key={product.number}>
@@ -317,6 +353,80 @@ export default function Home() {
               </a>
             </article>
           ))}
+        </div>
+
+        {/* PRODUCTS ADDED FROM ADMIN DASHBOARD */}
+        <div style={{ marginTop: "55px" }}>
+          <div className="section-label">
+            {te ? "మా అందుబాటులో ఉన్న ఉత్పత్తులు" : "AVAILABLE PRODUCTS"}
+          </div>
+
+          <h2 style={{ marginTop: "12px", marginBottom: "25px" }}>
+            {te ? "మా బ్యాటరీ కలెక్షన్" : "Our Battery Collection"}
+          </h2>
+
+          {productsLoading ? (
+            <p className="note">
+              {te ? "ఉత్పత్తులు లోడ్ అవుతున్నాయి..." : "Loading products..."}
+            </p>
+          ) : dbProducts.length === 0 ? (
+            <p className="note">
+              {te
+                ? "ప్రస్తుతం ఉత్పత్తులు అందుబాటులో లేవు. వివరాల కోసం మమ్మల్ని సంప్రదించండి."
+                : "No products are currently listed. Please contact us for details."}
+            </p>
+          ) : (
+            <div className="product-grid">
+              {dbProducts.map((product) => (
+                <article className="product-card" key={product.id}>
+                  {product.image_url && (
+                    <img
+                      src={product.image_url}
+                      alt={product.name}
+                      loading="lazy"
+                      style={{
+                        width: "100%",
+                        height: "210px",
+                        objectFit: "contain",
+                        borderRadius: "10px",
+                        marginBottom: "18px",
+                        background: "#ffffff",
+                      }}
+                    />
+                  )}
+
+                  <div className="product-top">
+                    <span>{product.category}</span>
+                    <span className="product-icon">ϟ</span>
+                  </div>
+
+                  <h3>{product.name}</h3>
+
+                  {product.description && (
+                    <p>{product.description}</p>
+                  )}
+
+                  <p style={{ fontWeight: 700, marginTop: "12px" }}>
+                    {product.price !== null && product.price !== ""
+                      ? `₹${Number(product.price).toLocaleString("en-IN")}`
+                      : te
+                        ? "ధర కోసం సంప్రదించండి"
+                        : "Contact for price"}
+                  </p>
+
+                  <a
+                    href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(
+                      `Hello SAISA, I am interested in ${product.name}. Please share more details.`
+                    )}`}
+                    target="_blank"
+                    rel="noreferrer"
+                  >
+                    {te ? "వివరాల కోసం సంప్రదించండి" : "Enquire on WhatsApp"} <span>↗</span>
+                  </a>
+                </article>
+              ))}
+            </div>
+          )}
         </div>
 
         <p className="note">
