@@ -125,7 +125,14 @@ export default function Home() {
           <a href="#contact">{te ? "సంప్రదించండి" : "Contact"}</a>
         </nav>
 
-        <div style={{ display: "flex", alignItems: "center", gap: "12px" }}>
+        <div
+          style={{
+            display: "flex",
+            alignItems: "center",
+            gap: "12px",
+            flexWrap: "wrap",
+          }}
+        >
           <div
             style={{
               display: "flex",
@@ -163,6 +170,26 @@ export default function Home() {
               తెలుగు
             </button>
           </div>
+
+          {/* ADMIN LOGIN LINK */}
+          <a
+            href="/admin/login"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              padding: "10px 13px",
+              border: "1px solid #a3e635",
+              borderRadius: "4px",
+              color: "#a3e635",
+              textDecoration: "none",
+              fontSize: "13px",
+              fontWeight: 700,
+              whiteSpace: "nowrap",
+            }}
+          >
+            {te ? "అడ్మిన్" : "Admin Login"}
+          </a>
 
           <a
             className="header-cta"
