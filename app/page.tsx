@@ -11,6 +11,10 @@ const whatsappMessage = encodeURIComponent(
   "Hello SAISA, I would like to enquire about your battery solutions."
 );
 
+const chargerWhatsappMessage = encodeURIComponent(
+  "Hello SAISA, I would like to enquire about EV charger sales or faulty charger replacement. I need a charger for my electric vehicle. Please help me."
+);
+
 const products = [
   {
     number: "01",
@@ -57,6 +61,15 @@ const products = [
     teDescription:
       "మీ ఎలక్ట్రిక్ వాహన బ్యాటరీ అవసరాల గురించి మా బృందంతో మాట్లాడండి.",
   },
+  {
+    number: "06",
+    title: "EV Chargers for Bikes, Scooters & Autos",
+    teTitle: "బైక్‌లు, స్కూటర్లు మరియు ఆటోల కోసం EV ఛార్జర్లు",
+    description:
+      "Chargers for electric bikes, scooters, autos and other non-car electric vehicles. Available for all EV brands. Contact us to find a charger compatible with your vehicle.",
+    teDescription:
+      "ఎలక్ట్రిక్ బైక్‌లు, స్కూటర్లు, ఆటోలు మరియు ఇతర ఎలక్ట్రిక్ వాహనాల కోసం అన్ని బ్రాండ్ల ఛార్జర్లు అందుబాటులో ఉన్నాయి. మీ వాహనానికి సరిపోయే ఛార్జర్ కోసం మమ్మల్ని సంప్రదించండి.",
+  },
 ];
 
 const services = [
@@ -65,6 +78,10 @@ const services = [
   ["Bulk orders and supply", "బల్క్ ఆర్డర్లు మరియు సరఫరా"],
   ["Battery repair and servicing", "బ్యాటరీ మరమ్మతులు మరియు సర్వీసింగ్"],
   ["Warranty support", "వారంటీ సహాయం"],
+  [
+    "EV charger sales and faulty charger replacement – all brands",
+    "అన్ని బ్రాండ్ల EV ఛార్జర్ల అమ్మకం మరియు పాడైన ఛార్జర్ల మార్పిడి",
+  ],
 ];
 
 type DatabaseProduct = {
@@ -155,6 +172,7 @@ export default function Home() {
             >
               EN
             </button>
+
             <button
               type="button"
               onClick={() => setLanguage("te")}
@@ -209,7 +227,9 @@ export default function Home() {
         <div className="hero-content">
           <p className="eyebrow">
             <span />
-            {te ? "మీ ఎలక్ట్రిక్ ప్రయాణానికి శక్తి" : "POWERING YOUR ELECTRIC JOURNEY"}
+            {te
+              ? "మీ ఎలక్ట్రిక్ ప్రయాణానికి శక్తి"
+              : "POWERING YOUR ELECTRIC JOURNEY"}
           </p>
 
           <h1 className="hero-animated-title">
@@ -263,7 +283,9 @@ export default function Home() {
 
           <div className="floating-tag tag-bottom">
             <span>✓</span>{" "}
-            {te ? "డెలివరీకి ముందు పరీక్షించబడుతుంది" : "TESTED BEFORE DELIVERY"}
+            {te
+              ? "డెలివరీకి ముందు పరీక్షించబడుతుంది"
+              : "TESTED BEFORE DELIVERY"}
           </div>
         </div>
 
@@ -278,15 +300,25 @@ export default function Home() {
       <section className="trust-strip">
         <div>
           <strong>{te ? "ప్రత్యేక తయారీ" : "Custom Built"}</strong>
-          <span>{te ? "మీ అవసరాలకు అనుగుణంగా" : "Made to your requirements"}</span>
+          <span>
+            {te ? "మీ అవసరాలకు అనుగుణంగా" : "Made to your requirements"}
+          </span>
         </div>
+
         <div>
           <strong>{te ? "నాణ్యత పరీక్ష" : "Quality Checked"}</strong>
-          <span>{te ? "ప్రతి బ్యాటరీ డెలివరీకి ముందు పరీక్షించబడుతుంది" : "Every pack tested before delivery"}</span>
+          <span>
+            {te
+              ? "ప్రతి బ్యాటరీ డెలివరీకి ముందు పరీక్షించబడుతుంది"
+              : "Every pack tested before delivery"}
+          </span>
         </div>
+
         <div>
           <strong>{te ? "కస్టమర్ సపోర్ట్" : "Customer Support"}</strong>
-          <span>{te ? "మా బృందంతో నేరుగా మాట్లాడండి" : "Talk to our team directly"}</span>
+          <span>
+            {te ? "మా బృందంతో నేరుగా మాట్లాడండి" : "Talk to our team directly"}
+          </span>
         </div>
       </section>
 
@@ -327,9 +359,12 @@ export default function Home() {
                 width={150}
                 height={150}
               />
+
               <div className="owner-info">
                 <strong>Anwer Basha</strong>
-                <small>{te ? "వ్యవస్థాపకుడు & యజమాని, SAISA" : "Founder & Owner, SAISA"}</small>
+                <small>
+                  {te ? "వ్యవస్థాపకుడు & యజమాని, SAISA" : "Founder & Owner, SAISA"}
+                </small>
               </div>
             </div>
           </div>
@@ -345,19 +380,20 @@ export default function Home() {
         <div className="section-heading">
           <div>
             <h2>
-              {te ? "ప్రతి ప్రయాణానికి" : "Battery solutions"}
+              {te ? "బ్యాటరీ & EV ఛార్జర్" : "Battery & EV charger"}
               <br />
-              <em>{te ? "బ్యాటరీ పరిష్కారాలు." : "for every journey."}</em>
+              <em>{te ? "పరిష్కారాలు." : "solutions for every journey."}</em>
             </h2>
           </div>
+
           <p>
             {te
-              ? "మీకు అవసరమైన బ్యాటరీ రకాన్ని ఎంచుకోండి. తగిన స్పెసిఫికేషన్లు మరియు ధర గురించి మాతో మాట్లాడండి."
-              : "Choose a category and tell us what you need. We will discuss the suitable specifications and quotation with you."}
+              ? "బ్యాటరీలు లేదా ఛార్జర్ల విభాగాన్ని ఎంచుకోండి. తగిన స్పెసిఫికేషన్లు మరియు ధర గురించి మాతో మాట్లాడండి."
+              : "Explore our battery and EV charger categories. We will discuss suitable specifications and quotations based on your vehicle and requirements."}
           </p>
         </div>
 
-        {/* EXISTING BATTERY CATEGORIES */}
+        {/* BATTERY AND EV CHARGER CATEGORIES */}
         <div className="product-grid">
           {products.map((product) => (
             <article className="product-card" key={product.number}>
@@ -429,9 +465,7 @@ export default function Home() {
 
                   <h3>{product.name}</h3>
 
-                  {product.description && (
-                    <p>{product.description}</p>
-                  )}
+                  {product.description && <p>{product.description}</p>}
 
                   <p style={{ fontWeight: 700, marginTop: "12px" }}>
                     {product.price !== null && product.price !== ""
@@ -441,6 +475,25 @@ export default function Home() {
                         : "Contact for price"}
                   </p>
 
+                  {/* VIEW DETAILS BUTTON */}
+                  <a
+                    href={`/products/${product.id}`}
+                    style={{
+                      display: "inline-block",
+                      marginTop: "12px",
+                      marginRight: "10px",
+                      padding: "10px 16px",
+                      border: "1px solid #a3e635",
+                      borderRadius: "6px",
+                      color: "#a3e635",
+                      textDecoration: "none",
+                      fontWeight: 600,
+                    }}
+                  >
+                    {te ? "వివరాలు చూడండి" : "View Details"}
+                  </a>
+
+                  {/* WHATSAPP ENQUIRY BUTTON */}
                   <a
                     href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(
                       `Hello SAISA, I am interested in ${product.name}. Please share more details.`
@@ -448,7 +501,8 @@ export default function Home() {
                     target="_blank"
                     rel="noreferrer"
                   >
-                    {te ? "వివరాల కోసం సంప్రదించండి" : "Enquire on WhatsApp"} <span>↗</span>
+                    {te ? "వివరాల కోసం సంప్రదించండి" : "Enquire on WhatsApp"}{" "}
+                    <span>↗</span>
                   </a>
                 </article>
               ))}
@@ -476,6 +530,7 @@ export default function Home() {
               <br />
               <em>{te ? "శక్తి వరకు." : "to energy."}</em>
             </h2>
+
             <p className="muted">
               {te
                 ? "మీ వాహనం మరియు అవసరాలకు అనుగుణంగా బ్యాటరీ సేవలు."
@@ -486,12 +541,113 @@ export default function Home() {
           <div className="service-list">
             {services.map((service, index) => (
               <div className="service-item" key={service[0]}>
-                <span>0{index + 1}</span>
+                <span>{String(index + 1).padStart(2, "0")}</span>
                 <strong>{te ? service[1] : service[0]}</strong>
                 <span className="service-arrow">↗</span>
               </div>
             ))}
           </div>
+        </div>
+
+        {/* EV CHARGER SALES AND REPLACEMENT SERVICE */}
+        <div
+          style={{
+            marginTop: "45px",
+            padding: "30px",
+            border: "1px solid #a3e63570",
+            borderRadius: "12px",
+            background: "linear-gradient(145deg, #172b3b, #101b29)",
+          }}
+        >
+          <div
+            style={{
+              color: "#a3e635",
+              fontSize: "13px",
+              fontWeight: 700,
+              letterSpacing: "2px",
+              marginBottom: "14px",
+            }}
+          >
+            {te ? "కొత్త సేవ" : "EV CHARGER SERVICES"}
+          </div>
+
+          <h3
+            style={{
+              color: "#ffffff",
+              fontSize: "clamp(22px, 3vw, 30px)",
+              marginBottom: "12px",
+            }}
+          >
+            {te
+              ? "అన్ని బ్రాండ్ల EV ఛార్జర్ల అమ్మకం & మార్పిడి"
+              : "EV Charger Sales & Replacement"}
+          </h3>
+
+          <p
+            style={{
+              color: "#c4ced8",
+              fontSize: "16px",
+              lineHeight: 1.8,
+              maxWidth: "750px",
+              marginBottom: "20px",
+            }}
+          >
+            {te
+              ? "ఎలక్ట్రిక్ బైక్‌లు, స్కూటర్లు, ఆటోలు మరియు ఇతర ఎలక్ట్రిక్ వాహనాల కోసం అన్ని బ్రాండ్ల ఛార్జర్లను అందిస్తాము. పాడైన ఛార్జర్లకు తగిన ప్రత్యామ్నాయ ఛార్జర్లను అందిస్తాము. మీ వాహనానికి సరిపోయే ఛార్జర్ వివరాల కోసం మమ్మల్ని సంప్రదించండి."
+              : "We offer chargers for electric bikes, scooters, autos and other non-car electric vehicles across all brands. We also provide suitable replacement chargers for faulty units. Contact us to enquire about a charger compatible with your vehicle."}
+          </p>
+
+          <div
+            style={{
+              display: "flex",
+              flexWrap: "wrap",
+              gap: "12px",
+              marginBottom: "24px",
+            }}
+          >
+            {[
+              te ? "ఎలక్ట్రిక్ బైక్ ఛార్జర్లు" : "Electric Bike Chargers",
+              te ? "స్కూటర్ ఛార్జర్లు" : "Electric Scooter Chargers",
+              te ? "ఆటో ఛార్జర్లు" : "Electric Auto Chargers",
+              te ? "ఇతర EV ఛార్జర్లు" : "Other EV Chargers",
+              te ? "అన్ని బ్రాండ్లు" : "All EV Brands",
+            ].map((item) => (
+              <span
+                key={item}
+                style={{
+                  padding: "9px 13px",
+                  border: "1px solid #ffffff30",
+                  borderRadius: "6px",
+                  color: "#e5edf4",
+                  fontSize: "14px",
+                }}
+              >
+                {item}
+              </span>
+            ))}
+          </div>
+
+          <a
+            href={`https://wa.me/${whatsapp}?text=${chargerWhatsappMessage}`}
+            target="_blank"
+            rel="noreferrer"
+            style={{
+              display: "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: "8px",
+              padding: "13px 20px",
+              borderRadius: "6px",
+              background: "#a3e635",
+              color: "#090d18",
+              textDecoration: "none",
+              fontWeight: 700,
+              fontSize: "15px",
+            }}
+          >
+            {te ? "EV ఛార్జర్ల గురించి అడగండి" : "Enquire About EV Chargers"}
+            <span>↗</span>
+          </a>
         </div>
       </section>
 
@@ -517,7 +673,9 @@ export default function Home() {
           <div className="quality-points">
             <span>✓ {te ? "నాణ్యత తనిఖీ" : "Quality inspection"}</span>
             <span>✓ {te ? "డెలివరీకి ముందు బ్యాటరీ పరీక్ష" : "Battery testing before delivery"}</span>
-            <span>✓ {te ? "అవసరాన్ని బట్టి BMS మరియు రక్షణ ఫీచర్లు" : "BMS and protection features, as applicable"}</span>
+            <span>
+              ✓ {te ? "అవసరాన్ని బట్టి BMS మరియు రక్షణ ఫీచర్లు" : "BMS and protection features, as applicable"}
+            </span>
             <span>✓ {te ? "కస్టమర్లకు భద్రతా సూచనలు" : "Customer safety instructions"}</span>
           </div>
         </div>
@@ -582,9 +740,13 @@ export default function Home() {
             <div className="contact-item">
               <small>{te ? "పని వేళలు" : "BUSINESS HOURS"}</small>
               <p>
-                {te ? "సోమవారం – శనివారం: ఉదయం 9 – రాత్రి 9" : "Monday – Saturday: 9:00 AM – 9:00 PM"}
+                {te
+                  ? "సోమవారం – శనివారం: ఉదయం 9 – రాత్రి 9"
+                  : "Monday – Saturday: 9:00 AM – 9:00 PM"}
                 <br />
-                {te ? "ఆదివారం: ఉదయం 9 – మధ్యాహ్నం 12" : "Sunday: 9:00 AM – 12:00 PM"}
+                {te
+                  ? "ఆదివారం: ఉదయం 9 – మధ్యాహ్నం 12"
+                  : "Sunday: 9:00 AM – 12:00 PM"}
               </p>
             </div>
 
@@ -613,7 +775,9 @@ export default function Home() {
 
         <div className="footer-contact">
           <p>Macharla, Palnadu District, Andhra Pradesh, India</p>
-          <p><a href={`tel:${phone}`}>Call: {phone}</a></p>
+          <p>
+            <a href={`tel:${phone}`}>Call: {phone}</a>
+          </p>
           <p>
             <a href={`https://wa.me/${whatsapp}`} target="_blank" rel="noreferrer">
               WhatsApp: +91 96525 83254
