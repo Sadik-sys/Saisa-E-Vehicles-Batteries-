@@ -1577,3 +1577,21 @@ h2 em {
     padding-right: 6%;
   }
 }
+/* ==================================
+   SAISA HERO ANIMATION - MOBILE FIX
+================================== */
+
+@media (max-width: 650px) {
+  .hero-animated-title .hero-line-one {
+    display: block !important;
+    opacity: 0;
+    animation: saisaSlideLeft 1s ease-out 0.2s forwards !important;
+  }
+
+  .hero-animated-title .hero-line-two {
+    display: block !important;
+    color: var(--green);
+    opacity: 0;
+    animation: saisaSlideUp 1.2s ease-out 0.7s forwards !important;
+  }
+}
