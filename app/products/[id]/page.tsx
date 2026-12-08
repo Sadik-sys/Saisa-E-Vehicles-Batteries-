@@ -3,6 +3,7 @@
 
 import { useEffect, useState } from "react";
 import { useParams } from "next/navigation";
+import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 
 type Product = {
@@ -57,7 +58,9 @@ export default function ProductDetailsPage() {
     return (
       <main style={{ padding: "50px", textAlign: "center" }}>
         <h2>{error || "Product not found."}</h2>
-        <a href="/" style={{ color: "#16a34a" }}>Back to Home</a>
+        <Link href="/" style={{ color: "#16a34a" }}>
+          Back to Home
+        </Link>
       </main>
     );
   }
@@ -72,13 +75,13 @@ export default function ProductDetailsPage() {
       margin: "0 auto",
       padding: "40px 20px"
     }}>
-      <a href="/" style={{
+      <Link href="/" style={{
         color: "#16a34a",
         textDecoration: "none",
         fontWeight: 600
       }}>
         ← Back to Home
-      </a>
+      </Link>
 
       <div style={{
         display: "grid",
