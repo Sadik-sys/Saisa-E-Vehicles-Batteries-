@@ -2,6 +2,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { supabase } from "@/lib/supabase";
 
 const phone = "8919436469";
@@ -477,7 +478,7 @@ export default function Home() {
                   </p>
 
                   {/* VIEW DETAILS BUTTON */}
-                  <a
+                  <Link
                     href={`/products/${product.id}`}
                     style={{
                       display: "inline-block",
@@ -492,7 +493,7 @@ export default function Home() {
                     }}
                   >
                     {te ? "వివరాలు చూడండి" : "View Details"}
-                  </a>
+                  </Link>
 
                   {/* WHATSAPP ENQUIRY BUTTON */}
                   <a
@@ -509,9 +510,9 @@ export default function Home() {
                 ))}
               </div>
               <div className="view-all-products-wrap">
-                <a className="view-all-products" href="/products">
+                <Link className="view-all-products" href="/products">
                   {te ? "అన్ని ఉత్పత్తులను చూడండి" : "View All Products"} <span>→</span>
-                </a>
+                </Link>
               </div>
             </>
           )}
