@@ -1595,3 +1595,66 @@ h2 em {
     animation: saisaSlideUp 1.2s ease-out 0.7s forwards !important;
   }
 }
+
+/* ==================================
+   SAISA ADMIN PRODUCTS MOBILE HORIZONTAL SCROLL
+================================== */
+
+.view-all-products-wrap {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 18px;
+}
+
+.view-all-products {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  padding: 10px 15px;
+  border-radius: 6px;
+  background: #a3e635;
+  color: #101a17;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: none;
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.view-all-products:hover {
+  background: #bef264;
+  transform: translateY(-2px);
+}
+
+@media (max-width: 650px) {
+  .admin-product-grid {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: 82%;
+    grid-template-columns: none;
+    gap: 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 2px 2px 14px;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 2px;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: none;
+  }
+
+  .admin-product-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .admin-product-grid .product-card {
+    width: 100%;
+    min-width: 0;
+    scroll-snap-align: start;
+  }
+}
+
+@media (max-width: 380px) {
+  .admin-product-grid {
+    grid-auto-columns: 88%;
+  }
+}

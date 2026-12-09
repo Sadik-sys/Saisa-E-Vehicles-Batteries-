@@ -439,8 +439,9 @@ export default function Home() {
                 : "No products are currently listed. Please contact us for details."}
             </p>
           ) : (
-            <div className="product-grid">
-              {dbProducts.map((product) => (
+            <>
+              <div className="product-grid admin-product-grid">
+                {dbProducts.map((product) => (
                 <article className="product-card" key={product.id}>
                   {product.image_url && (
                     <img
@@ -505,8 +506,14 @@ export default function Home() {
                     <span>↗</span>
                   </a>
                 </article>
-              ))}
-            </div>
+                ))}
+              </div>
+              <div className="view-all-products-wrap">
+                <a className="view-all-products" href="/products">
+                  {te ? "అన్ని ఉత్పత్తులను చూడండి" : "View All Products"} <span>→</span>
+                </a>
+              </div>
+            </>
           )}
         </div>
 
